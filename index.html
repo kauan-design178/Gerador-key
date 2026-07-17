@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Keys VIP - Kauan Design</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #25003f 0%, #0c0014 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            background-color: rgba(30, 0, 50, 0.8);
+            border: 2px solid #7b2cbf;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(123, 44, 191, 0.5);
+        }
+
+        h2 {
+            color: #d800ff;
+            text-shadow: 0 0 8px #d800ff;
+            margin-bottom: 10px;
+        }
+
+        .key-box {
+            background-color: #0c0014;
+            border: 1px dashed #d800ff;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #00ff00;
+            letter-spacing: 1px;
+            margin: 20px 0;
+            border-radius: 6px;
+            word-break: break-all;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #7b2cbf;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(123, 44, 191, 0.5);
+            transition: 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background-color: #9d4edd;
+            box-shadow: 0 0 15px #d800ff;
+        }
+
+        .credits {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #9d4edd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Gerador de Keys VIP</h2>
+        <p>Clique abaixo para criar uma chave de acesso única:</p>
+
+        <div class="key-box" id="key-display">NENHUMA KEY GERADA</div>
+
+        <button class="btn" onclick="generateKey()">GERAR KEY VIP</button>
+        <button class="btn" style="background-color: #5a189a;" onclick="copyKey()">COPIAR KEY</button>
+
+        <div class="credits">Painel de Administração - @kauan_henrique_oficial</div>
+    </div>
+
+    <script>
+        function generateKey() {
+            // Gera um número aleatório entre 10 e 99
+            const numeroBase = Math.floor(Math.random() * 90) + 10;
+            // O número verificador é o dobro do número base
+            const numeroVerificador = numeroBase * 2;
+            
+            // Monta a chave usando o padrão secreto
+            const novaKey = `KAUAN-VIP-${numeroBase}-${numeroVerificador}`;
+            
+            document.getElementById('key-display').textContent = novaKey;
+        }
+
+        function copyKey() {
+            const keyText = document.getElementById('key-display').textContent;
+            if (keyText !== "NENHUMA KEY GERADA") {
+                navigator.clipboard.writeText(keyText);
+                alert("Key copiada com sucesso!");
+            } else {
+                alert("Gere uma key primeiro!");
+            }
+        }
+    </script>
+</body>
+</html>
